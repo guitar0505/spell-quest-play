@@ -1,0 +1,127 @@
+// SPELL QUEST 서비스 워커 (Step H) — 셸 프리캐시 + Network-First + 오프라인 폴백.
+// 설치 시 앱 셸·핵심 에셋(월드2 포함)을 프리캐시 → 오프라인에서도 흰 화면 없이 구동.
+// 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
+// /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
+//   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
+const CACHE = 'spellquest-v13'; // 휴대폰 꽉 찬 화면·하위 주소 지원
+
+// 앱 셸 + 심사용 오프라인 안정성 핵심 에셋(월드2 신규 포함). 실패해도 설치는 진행.
+const PRECACHE = [
+  './',
+  './index.html',
+  './manifest.json',
+  './fonts/Galmuri11.woff2',
+  './assets/logo_spell_quest.png',
+  './assets/bg_char_select.png',
+  './assets/bg_world1_meadow.png',
+  './assets/bg_world1_forest.png',
+  './assets/bg_world_2.png', // 월드2 배경
+  './assets/mob_crystal_slime.png', // 월드2 몬스터 3종
+  './assets/mob_crystal_bat.png',
+  './assets/mob_crystal_golem.png',
+  './assets/prop_item_chest.png',
+];
+
+// 서버가 Vary: Origin 을 붙이면 저장된 번들을 못 찾으므로 Vary 는 무시한다
+const MATCH = { ignoreVary: true };
+const cached = (r) => caches.match(r, MATCH);
+
+// 빌드마다 이름이 바뀌는 JS/CSS 번들은 index.html 에서 찾아 저장
+async function cacheBundle(c) {
+  const html = await (await fetch('./index.html')).text();
+  const urls = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((m) => m[1]);
+  await Promise.allSettled(urls.map((u) => c.add(u)));
+}
+
+// 서비스 워커가 켜지기 전에 페이지가 이미 받은 파일(이미지 등)을 뒤늦게 저장
+self.addEventListener('message', (e) => {
+  if (!e.data || e.data.type !== 'CACHE_URLS') return;
+  e.waitUntil(
+    caches.open(CACHE).then((c) =>
+      Promise.allSettled(
+        e.data.urls
+          .filter((u) => new URL(u).origin === self.location.origin && !u.includes('/audio/tts/'))
+          .map(async (u) => (await c.match(u, MATCH)) || c.add(u)),
+      ),
+    ),
+  );
+});
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      // 개별 실패가 전체 설치를 막지 않도록 allSettled
+      .then((c) => Promise.allSettled([...PRECACHE.map((u) => c.add(u)), cacheBundle(c)]))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+// 정상 200 응답만 캐시에 저장(206 Partial Content 예외 방어 포함)
+function cacheable(res) {
+  return res && res.ok && res.status === 200 && res.type !== 'opaqueredirect';
+}
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+
+  // ── 네비게이션(문서): 오프라인 시 캐시된 index.html → 흰 화면 방지 ──
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (cacheable(res)) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached(req).then((hit) => hit || cached('./index.html'))),
+    );
+    return;
+  }
+
+  // ── AI TTS MP3: Cache-First 런타임 캐싱 ──────────────────────────
+  if (url.pathname.includes('/audio/tts/')) {
+    e.respondWith(
+      cached(req).then((hit) => {
+        if (hit) return hit;
+        return fetch(req)
+          .then((res) => {
+            if (cacheable(res)) {
+              const copy = res.clone();
+              caches.open(CACHE).then((c) => c.put(req, copy)); // 200 full 응답만
+            }
+            return res;
+          })
+          .catch(() => hit); // 네트워크 실패 + 미캐시 → 그대로 실패(폴백은 앱이 처리)
+      }),
+    );
+    return;
+  }
+
+  // ── 그 외: Network-First(오프라인 시 캐시 폴백) ─────────────────
+  e.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (cacheable(res)) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => cached(req)),
+  );
+});
