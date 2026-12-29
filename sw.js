@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v15'; // 정답 판정·게임 키보드·확대 방지 + 코인 아이템 박스
+const CACHE = 'spellquest-v16'; // 월드 2 미션·보스
 
 // 앱 셸 + 심사용 오프라인 안정성 핵심 에셋(월드2 신규 포함). 실패해도 설치는 진행.
 const PRECACHE = [
@@ -16,6 +16,15 @@ const PRECACHE = [
   './assets/bg_world1_meadow.png',
   './assets/bg_world1_forest.png',
   './assets/bg_world_2.png', // 월드2 배경
+  './assets/npc_lumi.png',
+  './assets/npc_pong.png',
+  './assets/npc_bo.png',
+  './assets/boss_crystal_mole.png',
+  './assets/prop_cave_sign.png',
+  './assets/prop_cave_note.png',
+  './assets/bg_w2_lake.png',
+  './assets/bg_w2_workshop.png',
+  './assets/bg_w2_light.png',
   './assets/mob_crystal_slime.png', // 월드2 몬스터 3종
   './assets/mob_crystal_bat.png',
   './assets/mob_crystal_golem.png',
