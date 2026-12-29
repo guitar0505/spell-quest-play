@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v23'; // 오프닝
+const CACHE = 'spellquest-v24'; // 월드 4
 
 // 앱 셸 + 심사용 오프라인 안정성 핵심 에셋(월드2 신규 포함). 실패해도 설치는 진행.
 const PRECACHE = [
@@ -45,6 +45,20 @@ const PRECACHE = [
   './assets/mob_sand_cactus.png',
   './assets/mob_sand_scarab.png',
   './assets/mob_sand_golem.png',
+  // 월드 4 · 파도 항구
+  './assets/npc_mori.png',
+  './assets/npc_danbi.png',
+  './assets/npc_mumu.png',
+  './assets/boss_wave_octopus.png',
+  './assets/prop_harbor_sign.png',
+  './assets/prop_harbor_note.png',
+  './assets/bg_w4_dock.png',
+  './assets/bg_w4_street.png',
+  './assets/bg_w4_mapshop.png',
+  './assets/bg_w4_lighthouse.png',
+  './assets/mob_wave_crab.png',
+  './assets/mob_wave_fish.png',
+  './assets/mob_wave_barrel.png',
   './assets/prop_item_chest.png',
 ];
 
