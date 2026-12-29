@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v38'; // 몬스터 10~16마리·새 몬스터·새 문제 유형
+const CACHE = 'spellquest-v39'; // 월드 6 마법 숲
 
 // 앱 셸 + 심사용 오프라인 안정성 핵심 에셋(월드2 신규 포함). 실패해도 설치는 진행.
 const PRECACHE = [
@@ -61,6 +61,17 @@ const PRECACHE = [
   './assets/bg_w5_lake.png',
   './assets/bg_w5_teahouse.png',
   './assets/bg_w5_peak.png',
+  // 월드 6 · 마법 숲
+  './assets/npc_toto.png',
+  './assets/npc_finn.png',
+  './assets/npc_lala.png',
+  './assets/boss_time_deer.png',
+  './assets/prop_magic_sign.png',
+  './assets/prop_magic_note.png',
+  './assets/bg_w6_path.png',
+  './assets/bg_w6_village.png',
+  './assets/bg_w6_library.png',
+  './assets/bg_w6_tower.png',
   './assets/prop_item_chest.png',
   // 몬스터(src/data/monsters.ts 와 같은 목록)
   ...[
@@ -73,6 +84,8 @@ const PRECACHE = [
     'wave_jelly', 'wave_fish', 'wave_fish_rose', 'wave_puffer',
     'wave_barrel', 'snow_ball', 'snow_ball_berry', 'snow_cloud',
     'snow_moth', 'snow_moth_violet', 'snow_mammoth', 'snow_golem',
+    'magic_mushroom', 'magic_mushroom_blue', 'magic_wisp', 'magic_book',
+    'magic_book_red', 'magic_clock', 'magic_golem',
   ].map((n) => `./assets/mob_${n}.png`),
 ];
 
