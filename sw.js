@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v30'; // 정답은 끝까지 보여주지 않고 힌트가 조금씩 자란다
+const CACHE = 'spellquest-v32'; // 월드 5 눈보라 설산
 
 // 앱 셸 + 심사용 오프라인 안정성 핵심 에셋(월드2 신규 포함). 실패해도 설치는 진행.
 const PRECACHE = [
@@ -59,6 +59,20 @@ const PRECACHE = [
   './assets/mob_wave_crab.png',
   './assets/mob_wave_fish.png',
   './assets/mob_wave_barrel.png',
+  // 월드 5 · 눈보라 설산
+  './assets/npc_koko.png',
+  './assets/npc_hari.png',
+  './assets/npc_moka.png',
+  './assets/boss_snow_yeti.png',
+  './assets/prop_snow_sign.png',
+  './assets/prop_snow_note.png',
+  './assets/bg_w5_village.png',
+  './assets/bg_w5_lake.png',
+  './assets/bg_w5_teahouse.png',
+  './assets/bg_w5_peak.png',
+  './assets/mob_snow_ball.png',
+  './assets/mob_snow_moth.png',
+  './assets/mob_snow_golem.png',
   './assets/prop_item_chest.png',
 ];
 
