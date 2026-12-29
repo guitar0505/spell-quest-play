@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v13'; // 휴대폰 꽉 찬 화면·하위 주소 지원
+const CACHE = 'spellquest-v15'; // 정답 판정·게임 키보드·확대 방지 + 코인 아이템 박스
 
 // 앱 셸 + 심사용 오프라인 안정성 핵심 에셋(월드2 신규 포함). 실패해도 설치는 진행.
 const PRECACHE = [
@@ -80,7 +80,8 @@ self.addEventListener('fetch', (e) => {
   // ── 네비게이션(문서): 오프라인 시 캐시된 index.html → 흰 화면 방지 ──
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      // no-cache: 브라우저가 들고 있던 옛 문서 대신 항상 서버의 새 버전을 확인
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
         .then((res) => {
           if (cacheable(res)) {
             const copy = res.clone();
