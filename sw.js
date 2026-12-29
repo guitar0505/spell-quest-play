@@ -3,7 +3,9 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v41'; // 월드 6 마법 숲
+const CACHE = 'spellquest-v42'; // 월드 6 마법 숲
+// 들은 음성은 새 버전이 나와도 남겨 둔다. 음성을 다시 만들면 이 번호를 올릴 것
+const VOICE = 'spellquest-voice-1';
 
 // 앱 셸 + 심사용 오프라인 안정성 핵심 에셋(월드2 신규 포함). 실패해도 설치는 진행.
 const PRECACHE = [
@@ -128,7 +130,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== VOICE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -136,6 +138,27 @@ self.addEventListener('activate', (e) => {
 // 정상 200 응답만 캐시에 저장(206 Partial Content 예외 방어 포함)
 function cacheable(res) {
   return res && res.ok && res.status === 200 && res.type !== 'opaqueredirect';
+}
+
+// 전체 응답에서 요청한 바이트 범위만 잘라 206 으로 돌려준다(사파리는 206 이 아니면 소리를 내지 않는다)
+async function partOf(res, req) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (!m || (!m[1] && !m[2])) return res;
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Length': String(end - start + 1),
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Accept-Ranges': 'bytes',
+    },
+  });
 }
 
 self.addEventListener('fetch', (e) => {
@@ -164,17 +187,15 @@ self.addEventListener('fetch', (e) => {
   // ── AI TTS MP3: Cache-First 런타임 캐싱 ──────────────────────────
   if (url.pathname.includes('/audio/tts/')) {
     e.respondWith(
-      cached(req).then((hit) => {
-        if (hit) return hit;
-        return fetch(req)
-          .then((res) => {
-            if (cacheable(res)) {
-              const copy = res.clone();
-              caches.open(CACHE).then((c) => c.put(req, copy)); // 200 full 응답만
-            }
-            return res;
-          })
-          .catch(() => hit); // 네트워크 실패 + 미캐시 → 그대로 실패(폴백은 앱이 처리)
+      cached(req.url).then((hit) => {
+        if (hit) return partOf(hit, req);
+        // 오디오는 조각(Range)으로 요청해 206 이 오므로, 전체 파일을 받아 저장한 뒤 조각을 잘라 준다
+        return fetch(req.url, { credentials: 'same-origin' }).then((res) => {
+          if (!cacheable(res)) return res;
+          const copy = res.clone();
+          e.waitUntil(caches.open(VOICE).then((c) => c.put(req.url, copy)).catch(() => {}));
+          return partOf(res, req);
+        }); // 네트워크 실패 + 미캐시 → 그대로 실패(폴백은 앱이 처리)
       }),
     );
     return;
