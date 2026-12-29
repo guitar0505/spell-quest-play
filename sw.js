@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v36'; // 월드 5 눈꽃 마을 배경
+const CACHE = 'spellquest-v37'; // 몬스터 10~16마리·새 몬스터·새 문제 유형
 
 // 앱 셸 + 심사용 오프라인 안정성 핵심 에셋(월드2 신규 포함). 실패해도 설치는 진행.
 const PRECACHE = [
@@ -28,9 +28,6 @@ const PRECACHE = [
   './assets/bg_w2_lake.png',
   './assets/bg_w2_workshop.png',
   './assets/bg_w2_light.png',
-  './assets/mob_crystal_slime.png', // 월드2 몬스터 3종
-  './assets/mob_crystal_bat.png',
-  './assets/mob_crystal_golem.png',
   // 월드 3 · 모래 사막
   './assets/npc_nari.png',
   './assets/npc_miro.png',
@@ -42,9 +39,6 @@ const PRECACHE = [
   './assets/bg_w3_market.png',
   './assets/bg_w3_tailor.png',
   './assets/bg_w3_palace.png',
-  './assets/mob_sand_cactus.png',
-  './assets/mob_sand_scarab.png',
-  './assets/mob_sand_golem.png',
   // 월드 4 · 파도 항구
   './assets/npc_mori.png',
   './assets/npc_danbi.png',
@@ -56,9 +50,6 @@ const PRECACHE = [
   './assets/bg_w4_street.png',
   './assets/bg_w4_mapshop.png',
   './assets/bg_w4_lighthouse.png',
-  './assets/mob_wave_crab.png',
-  './assets/mob_wave_fish.png',
-  './assets/mob_wave_barrel.png',
   // 월드 5 · 눈보라 설산
   './assets/npc_koko.png',
   './assets/npc_hari.png',
@@ -70,10 +61,19 @@ const PRECACHE = [
   './assets/bg_w5_lake.png',
   './assets/bg_w5_teahouse.png',
   './assets/bg_w5_peak.png',
-  './assets/mob_snow_ball.png',
-  './assets/mob_snow_moth.png',
-  './assets/mob_snow_golem.png',
   './assets/prop_item_chest.png',
+  // 몬스터(src/data/monsters.ts 와 같은 목록)
+  ...[
+    'dew_frog', 'dew_frog_pink', 'leaf_hedgehog', 'honey_bee',
+    'acorn_beetle', 'purple_bat', 'purple_bat_sunset', 'moss_golem',
+    'crystal_slime', 'crystal_slime_pink', 'crystal_snail', 'crystal_bat',
+    'crystal_bat_gold', 'crystal_lizard', 'crystal_golem', 'sand_cactus',
+    'sand_cactus_sunset', 'sand_whirl', 'sand_scarab', 'sand_scarab_ruby',
+    'sand_scorpion', 'sand_golem', 'wave_crab', 'wave_crab_blue',
+    'wave_jelly', 'wave_fish', 'wave_fish_rose', 'wave_puffer',
+    'wave_barrel', 'snow_ball', 'snow_ball_berry', 'snow_cloud',
+    'snow_moth', 'snow_moth_violet', 'snow_mammoth', 'snow_golem',
+  ].map((n) => `./assets/mob_${n}.png`),
 ];
 
 // 서버가 Vary: Origin 을 붙이면 저장된 번들을 못 찾으므로 Vary 는 무시한다
