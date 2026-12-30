@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v43'; // 월드 6 마법 숲
+const CACHE = 'spellquest-v44'; // 월드 7 화산 성채
 // 들은 음성은 새 버전이 나와도 남겨 둔다. 음성을 다시 만들면 이 번호를 올릴 것
 const VOICE = 'spellquest-voice-1';
 
@@ -74,6 +74,17 @@ const PRECACHE = [
   './assets/bg_w6_village.png',
   './assets/bg_w6_library.png',
   './assets/bg_w6_tower.png',
+  // 월드 7 · 화산 성채
+  './assets/npc_roro.png',
+  './assets/npc_tam.png',
+  './assets/npc_sasa.png',
+  './assets/boss_volcano_dragon.png',
+  './assets/prop_fire_sign.png',
+  './assets/prop_fire_note.png',
+  './assets/bg_w7_bridge.png',
+  './assets/bg_w7_forge.png',
+  './assets/bg_w7_spring.png',
+  './assets/bg_w7_hall.png',
   './assets/prop_item_chest.png',
   // 몬스터(src/data/monsters.ts 와 같은 목록)
   ...[
@@ -88,6 +99,8 @@ const PRECACHE = [
     'snow_moth', 'snow_moth_violet', 'snow_mammoth', 'snow_golem',
     'magic_mushroom', 'magic_mushroom_blue', 'magic_wisp', 'magic_book',
     'magic_book_red', 'magic_clock', 'magic_golem',
+    'fire_ember', 'fire_ember_blue', 'fire_lantern', 'fire_bird',
+    'fire_bird_violet', 'fire_kettle', 'fire_golem',
   ].map((n) => `./assets/mob_${n}.png`),
 ];
 
