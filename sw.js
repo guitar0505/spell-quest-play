@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v46'; // 월드 8 천공 왕국과 엔딩
+const CACHE = 'spellquest-v47'; // 월드 8 천공 왕국과 엔딩
 // 들은 음성은 새 버전이 나와도 남겨 둔다. 음성을 다시 만들면 이 번호를 올릴 것
 const VOICE = 'spellquest-voice-1';
 
@@ -20,6 +20,22 @@ const PRECACHE = [
   ...['story', 'read', 'write', 'listen', 'boss', 'title'].map((n) => `./audio/opening/op_${n}.mp3`),
   './assets/bg_world1_meadow.png',
   './assets/bg_world1_forest.png',
+  './assets/npc_wizard_elder.png',
+  './assets/npc_shop_pippin.png',
+  './assets/npc_tom.png',
+  './assets/npc_mimi.png',
+  './assets/npc_frog.png',
+  './assets/npc_captain.png',
+  './assets/npc_farmer.png',
+  './assets/npc_grandpa.png',
+  './assets/npc_poppy.png',
+  './assets/npc_stone.png',
+  './assets/prop_tablet.png',
+  './assets/npc_lucas.png',
+  './assets/npc_thor.png',
+  './assets/npc_spring.png',
+  './assets/prop_library.png',
+  './assets/npc_armsmith.png',
   './assets/bg_world_2.png', // 월드2 배경
   './assets/npc_lumi.png',
   './assets/npc_pong.png',
