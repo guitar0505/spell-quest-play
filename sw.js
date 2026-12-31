@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v52'; // 저작권 점검: 그림·이름·음악 일부 교체, 라이선스 화면
+const CACHE = 'spellquest-v53'; // 저작권 점검: 그림·이름·음악 일부 교체, 라이선스 화면
 // 들은 음성은 새 버전이 나와도 남겨 둔다. 음성을 다시 만들면 이 번호를 올릴 것
 const VOICE = 'spellquest-voice-1';
 
@@ -126,7 +126,7 @@ const PRECACHE = [
     'wave_jelly', 'wave_fish', 'wave_fish_rose', 'wave_puffer',
     'wave_barrel', 'snow_ball', 'snow_ball_berry', 'snow_cloud',
     'snow_moth', 'snow_moth_violet', 'snow_mammoth', 'snow_golem',
-    'magic_mushroom', 'magic_mushroom_coral', 'magic_wisp', 'magic_book',
+    'magic_pinecone', 'magic_pinecone_plum', 'magic_wisp', 'magic_book',
     'magic_book_red', 'magic_clock', 'magic_golem',
     'fire_ember', 'fire_ember_blue', 'fire_lantern', 'fire_bird',
     'fire_bird_violet', 'fire_kettle', 'fire_golem',
