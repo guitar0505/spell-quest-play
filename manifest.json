@@ -1,7 +1,7 @@
 {
-  "name": "SPELL QUEST",
-  "short_name": "SPELL QUEST",
-  "description": "스펠 퀘스트 · 8개의 왕국 — 초등 영어 학습 RPG",
+  "name": "Spellwing",
+  "short_name": "Spellwing",
+  "description": "스펠윙 · 8개의 왕국 — 초등 영어 학습 RPG",
   "id": "./",
   "start_url": "./",
   "scope": "./",
