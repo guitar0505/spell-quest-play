@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v60'; // 문제 화면 꽉 채우기
+const CACHE = 'spellquest-v61'; // 말하는 얼굴 테두리
 // 들은 음성은 새 버전이 나와도 남겨 둔다. 음성을 다시 만들면 이 번호를 올릴 것
 const VOICE = 'spellquest-voice-1';
 
