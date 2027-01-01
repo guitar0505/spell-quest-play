@@ -3,7 +3,7 @@
 // 일반 요청: Network-First(정상 200만 캐시). 네비게이션 실패 시 캐시된 index.html 폴백.
 // /audio/tts/ MP3(수백 개): 프리캐시 없이 Cache-First 런타임 캐싱.
 //   · iOS Safari 206 Partial Content 크래시 방어: res.ok && status===200 일 때만 put.
-const CACHE = 'spellquest-v53'; // 저작권 점검: 그림·이름·음악 일부 교체, 라이선스 화면
+const CACHE = 'spellquest-v57'; // 새 글꼴, 아이템 박스·금화 그림
 // 들은 음성은 새 버전이 나와도 남겨 둔다. 음성을 다시 만들면 이 번호를 올릴 것
 const VOICE = 'spellquest-voice-1';
 
@@ -12,7 +12,8 @@ const PRECACHE = [
   './',
   './index.html',
   './manifest.json',
-  './fonts/Galmuri11.woff2',
+  './fonts/SpellwingSans-Regular.woff2',
+  './fonts/SpellwingSans-Bold.woff2',
   './assets/logo_spellwing.png',
   './assets/bg_char_select.png',
   './assets/bg_world_select.png', // 시작 화면·오프닝
@@ -114,6 +115,9 @@ const PRECACHE = [
   './assets/bg_w8_garden.png',
   './assets/bg_w8_palace.png',
   './assets/prop_item_chest.png',
+  './assets/prop_item_box.png',
+  './assets/prop_item_box_open.png',
+  './assets/coin_gold.png',
   // 몬스터(src/data/monsters.ts 와 같은 목록)
   ...[
     'dew_frog', 'dew_frog_pink', 'leaf_hedgehog', 'honey_bee',
